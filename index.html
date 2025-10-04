@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Assignment - Easy Level</title>
+    <style>
+        body { margin: 20px; }
+        .task-box { border: 1px solid black; margin: 10px 0; padding: 15px; }
+        .task-title { font-weight: bold; }
+        .btn { padding: 8px 15px; margin: 5px; }
+        .output { border: 1px solid gray; padding: 10px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 JavaScript Assignment - Easy Level</h1>
+        
+        <div class="task-box">
+            <div class="task-title">Task 1: Hello, Stranger! 👋</div>
+            <p>Ask user's name and greet them</p>
+            <button class="btn" onclick="task1()">Run Task 1</button>
+            <div id="output1" class="output" style="display:none;"></div>
+        </div>
+
+        <div class="task-box">
+            <div class="task-title">Task 2: Lucky Number 🍀</div>
+            <p>Take a number and print its double using template literals</p>
+            <button class="btn" onclick="task2()">Run Task 2</button>
+            <div id="output2" class="output" style="display:none;"></div>
+        </div>
+
+        <div class="task-box">
+            <div class="task-title">Task 3: Mini Cart 🛒</div>
+            <p>Add item and price to cart object</p>
+            <button class="btn" onclick="task3()">Run Task 3</button>
+            <div id="output3" class="output" style="display:none;"></div>
+        </div>
+
+        <div class="task-box">
+            <div class="task-title">Task 4: Funny Nickname 😄</div>
+            <p>Create nickname by taking first 3 letters + "inator"</p>
+            <button class="btn" onclick="task4()">Run Task 4</button>
+            <div id="output4" class="output" style="display:none;"></div>
+        </div>
+
+        <div class="task-box">
+            <div class="task-title">Task 5: Simple Calculator ➕</div>
+            <p>Perform basic math operations on two numbers</p>
+            <button class="btn" onclick="task5()">Run Task 5</button>
+            <div id="output5" class="output" style="display:none;"></div>
+        </div>
+
+        <div class="task-box">
+            <div class="task-title">Task 6: Grade Evaluator 📊</div>
+            <p>Evaluate grade based on marks (0-100)</p>
+            <button class="btn" onclick="task6()">Run Task 6</button>
+            <div id="output6" class="output" style="display:none;"></div>
+        </div>
+
+        <div class="task-box">
+            <div class="task-title">Task 7: Ternary Operator 🤔</div>
+            <p>Use ternary operator for hunger check</p>
+            <button class="btn" onclick="task7()">Run Task 7</button>
+            <div id="output7" class="output" style="display:none;"></div>
+        </div>
+    </div>
+
+    <script>
+        function showOutput(taskNum, content) {
+            const output = document.getElementById(`output${taskNum}`);
+            output.innerHTML = content;
+            output.style.display = 'block';
+        }
+
+        function task1() {
+            const name = prompt("What's your name?");
+            if (name) {
+                const message = `Hello, ${name}! Welcome to JavaScript land 🌟`;
+                console.log(message);
+                showOutput(1, message);
+            }
+        }
+
+        function task2() {
+            const number = prompt("Enter a number:");
+            if (number) {
+                let num = Number(number);
+                const result = `Double of ${num} is ${num * 2}`;
+                console.log(result);
+                showOutput(2, result);
+            }
+        }
+
+        function task3() {
+            const item = prompt("Enter item name:");
+            const price = prompt("Enter item price:");
+            if (item && price) {
+                const cartItem = {item: item, price: Number(price)};
+                const message = `You added ${cartItem.item} worth ${cartItem.price} rupees to your cart 🛒`;
+                console.log(message);
+                showOutput(3, message);
+            }
+        }
+
+        function task4() {
+            const name = prompt("Enter your name:");
+            if (name) {
+                const nickname = name.toUpperCase().slice(0, 3) + "inator";
+                const message = `${name} → ${nickname}`;
+                console.log(message);
+                showOutput(4, message);
+            }
+        }
+
+        function task5() {
+            const num1 = Number(prompt("Enter first number:"));
+            const num2 = Number(prompt("Enter second number:"));
+            if (!isNaN(num1) && !isNaN(num2)) {
+                const results = `
+                    Sum: ${num1 + num2}<br>
+                    Difference: ${num1 - num2}<br>
+                    Product: ${num1 * num2}<br>
+                    Quotient: ${num1 / num2}<br>
+                    Remainder: ${num1 % num2}
+                `;
+                console.log(`Sum: ${num1 + num2}`);
+                console.log(`Difference: ${num1 - num2}`);
+                console.log(`Product: ${num1 * num2}`);
+                console.log(`Quotient: ${num1 / num2}`);
+                console.log(`Remainder: ${num1 % num2}`);
+                showOutput(5, results);
+            }
+        }
+
+        function task6() {
+            const marks = Number(prompt("Enter your marks (0-100):"));
+            if (!isNaN(marks)) {
+                let grade;
+                if (marks >= 90) grade = "A Grade 🏆";
+                else if (marks >= 75) grade = "B Grade 👏";
+                else if (marks >= 50) grade = "C Grade 🙂";
+                else grade = "Fail 😢";
+                
+                console.log(grade);
+                showOutput(6, grade);
+            }
+        }
+
+        function task7() {
+            const hungry = prompt("Are you hungry? (yes/no)").toLowerCase();
+            const result = hungry === "yes" ? "🍕 Grab Pizza" : "💻 Stay Coding";
+            console.log(result);
+            showOutput(7, result);
+        }
+    </script>
+</body>
+</html>
